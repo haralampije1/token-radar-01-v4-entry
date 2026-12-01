@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — Pre-Token Launch Rankings</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+<header class="site-header">
+  <div class="header-content">
+    <h1>Token Radar</h1>
+    <div class="meta">
+      <span>Model: <strong id="modelVersion">radar-4</strong></span>
+      <span>As of: <strong id="asOf"></strong></span>
+      <span>Source: <strong id="source"></strong></span>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" id="tab-board" data-tab="board" aria-selected="true" aria-controls="panel-board">Pre-Token Radar</button>
+    <button role="tab" id="tab-live" data-tab="live" aria-selected="false" aria-controls="panel-live">Live Tokens</button>
+  </nav>
+</header>
+
+<main id="app">
+  <section id="panel-board" role="tabpanel" aria-labelledby="tab-board">
+    <div class="toolbar">
+      <div class="search-group">
+        <label for="search" class="sr-only">Search protocols</label>
+        <input type="search" id="search" placeholder="Search protocols…" aria-label="Search protocols" autocomplete="off">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+      </div>
+      <div class="filter-group">
+        <label for="categoryFilter" class="sr-only">Filter by category</label>
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="">All Categories</option>
+        </select>
+        <label for="statusFilter" class="sr-only">Filter by status</label>
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="all">All</option>
+          <option value="watchlist">Watchlist</option>
+          <option value="early">Early Radar</option>
+        </select>
+        <label for="badgeFilter" class="sr-only">Filter by badge</label>
+        <select id="badgeFilter" aria-label="Filter by badge">
+          <option value="">All Badges</option>
+        </select>
+        <label for="sortSelect" class="sr-only">Sort by</label>
+        <select id="sortSelect" aria-label="Sort by">
+          <option value="rank">Rank (Implied Value)</option>
+          <option value="tvl">TVL (High → Low)</option>
+          <option value="growth">7d Growth (High → Low)</option>
+          <option value="age">Age (Newest First)</option>
+          <option value="name">Name (A–Z)</option>
+        </select>
+      </div>
+    </div>
+    <div class="stats-bar" aria-live="polite">
+      <span id="statTotal"></span>
+      <span id="statWatchlist"></span>
+      <span id="statEarly"></span>
+    </div>
+    <div class="table-wrap">
+      <table id="boardTable" role="grid">
+        <thead>
+          <tr>
+            <th scope="col" data-sort="rank"># <span class="sort-indicator" aria-hidden="true">↕</span></th>
+            <th scope="col" data-sort="name">Protocol <span class="sort-indicator" aria-hidden="true">↕</span></th>
+            <th scope="col" data-sort="category">Category <span class="sort-indicator" aria-hidden="true">↕</span></th>
+            <th scope="col" data-sort="chains">Chains <span class="sort-indicator" aria-hidden="true">↕</span></th>
+            <th scope="col" data-sort="tvl" class="num">TVL <span class="sort-indicator" aria-hidden="true">↕</span></th>
+            <th scope="col" data-sort="growth" class="num">7d Δ <span class="sort-indicator" aria-hidden="true">↕</span></th>
+            <th scope="col" data-sort="implied" class="num">Implied Value <span class="sort-indicator" aria-hidden="true">↕</span></th>
+            <th scope="col">Badges</th>
+            <th scope="col"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="panel-live" role="tabpanel" aria-labelledby="tab-live" hidden>
+    <div class="toolbar">
+      <div class="search-group">
+        <label for="liveSearch" class="sr-only">Search live tokens</label>
+        <input type="search" id="liveSearch" placeholder="Search live tokens…" aria-label="Search live tokens" autocomplete="off">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="liveTable" role="grid">
+        <thead>
+          <tr>
+            <th scope="col">Protocol</th>
+            <th scope="col">Category</th>
+            <th scope="col">Chains</th>
+            <th scope="col" class="num">TVL</th>
+            <th scope="col" class="num">Market Cap</th>
+            <th scope="col" class="num">7d Δ</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<aside id="detail" class="drawer" role="dialog" aria-label="Protocol detail" aria-modal="true" hidden>
+  <button class="drawer-close" aria-label="Close detail">×</button>
+  <div class="drawer-content"></div>
+</aside>
+
+<footer class="site-footer">
+  <p>Token Radar <strong id="footerModel">radar-4</strong> — Built for make.fun token-radar-01</p>
+</footer>
+
+<script src="../data.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
